@@ -111,15 +111,27 @@
       margin: 0 auto;
       padding: 8px 8px 8px 12px;
       border-radius: 9999px;
+      /* Nas mechanic (measured 2026-12-01): at the top the header is a plain
+         transparent row over the hero — the frosted-glass pill only
+         materialises once the page scrolls (see .is-scrolled below). */
+      background: rgba(255, 255, 255, 0);
+      backdrop-filter: blur(0px) saturate(1);
+      -webkit-backdrop-filter: blur(0px) saturate(1);
+      border: 1px solid rgba(255, 255, 255, 0);
+      box-shadow: 0 0 0 rgba(23, 21, 18, 0);
+      transition: background 0.45s ease, backdrop-filter 0.45s ease, -webkit-backdrop-filter 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .site-header.is-scrolled .header-pill {
       background: rgba(255, 255, 255, 0.74);
       backdrop-filter: blur(18px) saturate(1.35);
       -webkit-backdrop-filter: blur(18px) saturate(1.35);
       border: 1px solid rgba(255, 255, 255, 0.85);
       box-shadow: var(--shadow-pill), inset 0 0 0 1px rgba(23, 21, 18, 0.05);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
     }
 
     .brand {
@@ -448,6 +460,7 @@
 
     .disc-anchor {
       position: absolute;
+      will-change: transform, opacity;
     }
 
     .disc-drift {
@@ -1021,6 +1034,11 @@
           var dur = parseFloat(el.getAttribute('data-dur')) || 8;
           var delay = parseFloat(el.getAttribute('data-delay')) || 0;
 
+          // Nas check (measured 2026-12-01): their mascots sit essentially
+          // STILL at rest (<5px movement in 5s) — the life is in the scroll
+          // response, not idle bobbing. Drift is calmed to a barely-there sway.
+          dx *= 0.18; dy *= 0.18; rot *= 0.35; dur *= 2.0;
+
           window.gsap.fromTo(
             el,
             { x: -dx / 2, y: -dy / 2, rotation: -rot / 2 },
@@ -1036,6 +1054,78 @@
             }
           );
         });
+      }
+
+      // 2b. Scroll dispersal + scroll-state glass header (Nas mechanic, measured
+      // 2026-12-01): as the page scrolls, the floaters push OUTWARD from the
+      // hero centre, rise faster than the page and fade — the big foreground
+      // pieces first — all through a lerped lag so they trail the scroll and
+      // settle about a second after it stops. Fully reversible: scrolling
+      // back to the top restores every floater to its place.
+      var heroSec = document.querySelector('.hero-section');
+      var headerEl = document.querySelector('.site-header');
+      if (heroSec) {
+        var layerCfg = [
+          { sel: '.hero-layer--far .disc-anchor', out: 70, up: 70, fs: 0.00, fe: 0.45, sc: 0 },
+          { sel: '.hero-layer--near .disc-anchor', out: 160, up: 200, fs: 0.05, fe: 0.55, sc: 0.10 },
+          { sel: '.hero-layer--focal .disc-anchor', out: 180, up: 250, fs: 0.22, fe: 0.85, sc: 0.15 }
+        ];
+        var bossCfg = { out: 60, up: 340, fs: 0.08, fe: 0.55, sc: 0.22 };
+        var floaters = [];
+        var sstep = function (a, b, x) {
+          var t = Math.min(Math.max((x - a) / (b - a), 0), 1);
+          return t * t * (3 - 2 * t);
+        };
+        var collectFloaters = function () {
+          var all = document.querySelectorAll('.hero-layer .disc-anchor');
+          all.forEach(function (el) { el.style.transform = ''; el.style.opacity = ''; });
+          floaters = [];
+          var hr = heroSec.getBoundingClientRect();
+          var hcx = hr.left + hr.width / 2;
+          layerCfg.forEach(function (cfg) {
+            document.querySelectorAll(cfg.sel).forEach(function (el) {
+              var r = el.getBoundingClientRect();
+              var dirx = (r.left + r.width / 2 - hcx) / (hr.width / 2);
+              dirx = Math.max(-1, Math.min(1, dirx));
+              if (Math.abs(dirx) < 0.18) dirx = dirx < 0 ? -0.18 : 0.18;
+              var cs = window.getComputedStyle(el).transform;
+              var bx = 0, by = 0;
+              if (cs && cs.indexOf('matrix') === 0) {
+                var parts = cs.slice(cs.indexOf('(') + 1, -1).split(',');
+                bx = parseFloat(parts[4]) || 0;
+                by = parseFloat(parts[5]) || 0;
+              }
+              floaters.push({
+                el: el, dirx: dirx, bx: bx, by: by,
+                cfg: el.classList.contains('floater--boss') ? bossCfg : cfg
+              });
+            });
+          });
+        };
+        collectFloaters();
+        var rsT = null;
+        window.addEventListener('resize', function () {
+          clearTimeout(rsT);
+          rsT = setTimeout(collectFloaters, 200);
+        });
+        var disp = 0;
+        var dispTick = function () {
+          var range = Math.max(heroSec.offsetHeight * 0.85, 1);
+          var target = Math.min(Math.max(window.scrollY / range, 0), 1);
+          disp += (target - disp) * (prefersReduced ? 1 : 0.075);
+          if (Math.abs(target - disp) < 0.0005) disp = target;
+          for (var i = 0; i < floaters.length; i++) {
+            var f = floaters[i], c = f.cfg;
+            var x = f.bx + f.dirx * c.out * disp;
+            var y = f.by - c.up * disp;
+            var s = 1 - c.sc * disp;
+            f.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ')';
+            f.el.style.opacity = (1 - sstep(c.fs, c.fe, disp)).toFixed(3);
+          }
+          if (headerEl) headerEl.classList.toggle('is-scrolled', window.scrollY > 120);
+          requestAnimationFrame(dispTick);
+        };
+        requestAnimationFrame(dispTick);
       }
 
       // 3. Rotating H1 tail — Nas letter-morph mechanic (~5s cycle, incoming letters flash amber)
