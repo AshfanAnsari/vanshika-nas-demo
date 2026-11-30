@@ -537,6 +537,34 @@
       opacity: 0.84;
     }
 
+    /* --- BACKGROUND MASCOTS (real characters at ~90% blur — the blur IS the
+       depth cue; soft colour masses with a ghost of the character, not dots) --- */
+    .bg-mascot img { display: block; height: auto; }
+    .hero-layer--far .bg-mascot img { opacity: 0.85; }
+    .bg-s img { width: 72px; filter: blur(9px); }
+    .bg-m img { width: 94px; filter: blur(11px); }
+    .bg-l img { width: 114px; filter: blur(13px); }
+    .near-pos--tl img { width: 430px; filter: blur(19px); opacity: 0.88; }
+    .near-pos--mr img { width: 470px; filter: blur(21px); opacity: 0.88; }
+    .near-pos--bl img { width: 400px; filter: blur(18px); opacity: 0.88; }
+
+    /* --- FRONT LAYER (one giant mascot silhouette hugging the left edge,
+       closest to the camera — Nas's giant pink pom) --- */
+    .hero-layer--front { z-index: 8; }
+    .front-pos--left { top: -4%; left: -235px; }
+    .front-pos--left img { width: 480px; filter: blur(24px); opacity: 0.95; }
+
+    @media (max-width: 767px) {
+      .front-pos--left { top: 1%; left: -130px; }
+      .front-pos--left img { width: 225px; filter: blur(14px); }
+      .near-pos--tl img { width: 250px; }
+      .near-pos--mr img { width: 280px; }
+      .near-pos--bl img { width: 240px; }
+      .bg-s img { width: 54px; }
+      .bg-m img { width: 68px; }
+      .bg-l img { width: 82px; }
+    }
+
     /* --- FOCAL PLANE (5 real mascots, transparent cutouts — alpha silhouette is the edge, fastest drift) --- */
     .focal-mascot {
       position: relative;
@@ -887,22 +915,22 @@
     <section class="hero-section" aria-labelledby="hero-heading">
       <!-- Layer 1: FAR (behind content, 9 small pastel discs desktop / 5 mobile, blur 6–10px) -->
       <div class="hero-layer hero-layer--far" aria-hidden="true">
-        <div class="disc-anchor far-pos--1"><div class="far-disc far-disc--1 disc-drift" data-dx="10" data-dy="-8" data-dur="11.4" data-delay="0.2"></div></div>
-        <div class="disc-anchor far-pos--2 far-disc--hide-sm"><div class="far-disc far-disc--2 disc-drift" data-dx="-9" data-dy="11" data-dur="12.8" data-delay="1.4"></div></div>
-        <div class="disc-anchor far-pos--3"><div class="far-disc far-disc--3 disc-drift" data-dx="12" data-dy="9" data-dur="10.2" data-delay="0.6"></div></div>
-        <div class="disc-anchor far-pos--4 far-disc--hide-sm"><div class="far-disc far-disc--4 disc-drift" data-dx="-11" data-dy="-7" data-dur="13.4" data-delay="2.1"></div></div>
-        <div class="disc-anchor far-pos--5"><div class="far-disc far-disc--5 disc-drift" data-dx="8" data-dy="-12" data-dur="11.0" data-delay="0.9"></div></div>
-        <div class="disc-anchor far-pos--6"><div class="far-disc far-disc--6 disc-drift" data-dx="-10" data-dy="8" data-dur="9.6" data-delay="1.8"></div></div>
-        <div class="disc-anchor far-pos--7 far-disc--hide-sm"><div class="far-disc far-disc--7 disc-drift" data-dx="13" data-dy="-10" data-dur="13.8" data-delay="0.4"></div></div>
-        <div class="disc-anchor far-pos--8"><div class="far-disc far-disc--8 disc-drift" data-dx="-8" data-dy="-10" data-dur="10.6" data-delay="2.5"></div></div>
-        <div class="disc-anchor far-pos--9 far-disc--hide-sm"><div class="far-disc far-disc--9 disc-drift" data-dx="9" data-dy="11" data-dur="12.2" data-delay="1.1"></div></div>
+        <div class="disc-anchor far-pos--1"><div class="bg-mascot bg-s disc-drift" data-dx="10" data-dy="-8" data-dur="11.4" data-delay="0.2"><img src="./mascots/web/boss-black.webp" alt="" width="760" height="569" decoding="async"></div></div>
+        <div class="disc-anchor far-pos--2 far-disc--hide-sm"><div class="bg-mascot bg-m disc-drift" data-dx="-9" data-dy="11" data-dur="12.8" data-delay="1.4"><img src="./mascots/web/chart.webp" alt="" width="760" height="656" decoding="async"></div></div>
+        <div class="disc-anchor far-pos--3"><div class="bg-mascot bg-l disc-drift" data-dx="12" data-dy="9" data-dur="10.2" data-delay="0.6"><img src="./mascots/web/bag.webp" alt="" width="760" height="870" decoding="async"></div></div>
+        <div class="disc-anchor far-pos--4 far-disc--hide-sm"><div class="bg-mascot bg-s disc-drift" data-dx="-11" data-dy="-7" data-dur="13.4" data-delay="2.1"><img src="./mascots/web/phone.webp" alt="" width="760" height="762" decoding="async"></div></div>
+        <div class="disc-anchor far-pos--5"><div class="bg-mascot bg-m disc-drift" data-dx="8" data-dy="-12" data-dur="11.0" data-delay="0.9"><img src="./mascots/web/parcel.webp" alt="" width="760" height="763" decoding="async"></div></div>
+        <div class="disc-anchor far-pos--6"><div class="bg-mascot bg-s disc-drift" data-dx="-10" data-dy="8" data-dur="9.6" data-delay="1.8"><img src="./mascots/web/boss-wine.webp" alt="" width="760" height="674" decoding="async"></div></div>
+        <div class="disc-anchor far-pos--7 far-disc--hide-sm"><div class="bg-mascot bg-m disc-drift" data-dx="13" data-dy="-10" data-dur="13.8" data-delay="0.4"><img src="./mascots/web/bag.webp" alt="" width="760" height="870" decoding="async"></div></div>
+        <div class="disc-anchor far-pos--8"><div class="bg-mascot bg-l disc-drift" data-dx="-8" data-dy="-10" data-dur="10.6" data-delay="2.5"><img src="./mascots/web/boss-black.webp" alt="" width="760" height="569" decoding="async"></div></div>
+        <div class="disc-anchor far-pos--9 far-disc--hide-sm"><div class="bg-mascot bg-m disc-drift" data-dx="9" data-dy="11" data-dur="12.2" data-delay="1.1"><img src="./mascots/web/phone.webp" alt="" width="760" height="762" decoding="async"></div></div>
       </div>
 
       <!-- Layer 2: NEAR (between far & content, 3 huge edge-cropped discs desktop / 2 corner mobile, blur 14–20px) -->
       <div class="hero-layer hero-layer--near" aria-hidden="true">
-        <div class="disc-anchor near-pos--tl"><div class="near-disc near-disc--tl disc-drift" data-dx="16" data-dy="18" data-dur="9.6" data-delay="0.3"></div></div>
-        <div class="disc-anchor near-pos--mr"><div class="near-disc near-disc--mr disc-drift" data-dx="-18" data-dy="-16" data-dur="11.2" data-delay="1.2"></div></div>
-        <div class="disc-anchor near-pos--bl"><div class="near-disc near-disc--bl disc-drift" data-dx="14" data-dy="-16" data-dur="10.4" data-delay="0.7"></div></div>
+        <div class="disc-anchor near-pos--tl"><div class="bg-mascot disc-drift" data-dx="16" data-dy="18" data-dur="9.6" data-delay="0.3"><img src="./mascots/web/phone.webp" alt="" width="760" height="762" decoding="async"></div></div>
+        <div class="disc-anchor near-pos--mr"><div class="bg-mascot disc-drift" data-dx="-18" data-dy="-16" data-dur="11.2" data-delay="1.2"><img src="./mascots/web/bag.webp" alt="" width="760" height="870" decoding="async"></div></div>
+        <div class="disc-anchor near-pos--bl"><div class="bg-mascot disc-drift" data-dx="14" data-dy="-16" data-dur="10.4" data-delay="0.7"><img src="./mascots/web/parcel.webp" alt="" width="760" height="763" decoding="async"></div></div>
       </div>
 
       <div class="hero-stage" id="hero-stage">
@@ -981,6 +1009,16 @@
             </div>
             <p class="email-feedback" id="email-feedback" role="status" aria-live="polite"></p>
           </form>
+        </div>
+      </div>
+
+      <!-- Layer 4: FRONT (giant blurred mascot silhouette at the left edge,
+           closest to the camera — Nas's giant edge pom) -->
+      <div class="hero-layer hero-layer--front" aria-hidden="true">
+        <div class="disc-anchor front-pos--left">
+          <div class="front-mascot disc-drift" data-dx="10" data-dy="12" data-dur="12.5" data-delay="0.5">
+            <img src="./mascots/web/boss-black.webp" alt="" width="760" height="569" decoding="async">
+          </div>
         </div>
       </div>
     </section>
@@ -1066,8 +1104,9 @@
       var headerEl = document.querySelector('.site-header');
       if (heroSec) {
         var layerCfg = [
-          { sel: '.hero-layer--far .disc-anchor', out: 70, up: 70, fs: 0.00, fe: 0.45, sc: 0 },
-          { sel: '.hero-layer--near .disc-anchor', out: 160, up: 200, fs: 0.05, fe: 0.55, sc: 0.10 },
+          { sel: '.hero-layer--far .disc-anchor', out: 120, up: 45, fs: 0.00, fe: 0.45, sc: 0 },
+          { sel: '.hero-layer--near .disc-anchor', out: 210, up: 140, fs: 0.05, fe: 0.55, sc: 0.08 },
+          { sel: '.hero-layer--front .disc-anchor', out: 130, up: 90, fs: 0.00, fe: 0.50, sc: 0.03 },
           { sel: '.hero-layer--focal .disc-anchor', out: 180, up: 250, fs: 0.22, fe: 0.85, sc: 0.15 }
         ];
         var bossCfg = { out: 60, up: 340, fs: 0.08, fe: 0.55, sc: 0.22 };
