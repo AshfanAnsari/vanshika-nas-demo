@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vanshika Goyal — Ecommerce Mentor &amp; Meta Ads Agency</title>
+  <meta name="description" content="Mentorship for sellers who want the system. A Meta Ads agency for brands that want it done.">
+  <style>
+    @font-face {
+      font-family: 'Baloo 2';
+      src: url('./fonts/Baloo2[wght].ttf') format('truetype');
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      src: url('./fonts/PlusJakartaSans.ttf') format('truetype');
+      font-weight: 200 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #F5F3EF;
+      --surface: #FFFFFF;
+      --ink: #171512;
+      --ink-70: rgba(23, 21, 18, 0.70);
+      --ink-65: rgba(23, 21, 18, 0.65);
+      --ink-60: rgba(23, 21, 18, 0.60);
+      --ink-55: rgba(23, 21, 18, 0.55);
+      --ink-45: rgba(23, 21, 18, 0.45);
+      --ink-10: rgba(23, 21, 18, 0.10);
+      --ink-06: rgba(23, 21, 18, 0.06);
+      --amber: #FBC91B;
+      --amber-deep: #D99B00;
+      --navy: #14274B;
+      --kraft: #D9B98C;
+      --kraft-light: #E4C9A1;
+      --kraft-shade: #C5A170;
+      --font-display: 'Baloo 2', ui-rounded, system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --shadow-pill: 0 10px 32px rgba(23, 21, 18, 0.07), 0 2px 8px rgba(23, 21, 18, 0.04);
+      --shadow-card: 0 14px 36px rgba(23, 21, 18, 0.08), 0 3px 10px rgba(23, 21, 18, 0.04);
+      --shadow-btn: 0 6px 18px rgba(23, 21, 18, 0.16);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      display: flex;
+      flex-direction: column;
+      overflow-x: clip;
+    }
+
+    a, button, input {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =========================================
+       1. FLOATING FROSTED-GLASS PILL HEADER
+       ========================================= */
+    .site-header {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+
+    .header-pill {
+      pointer-events: auto;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 8px 8px 8px 12px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(18px) saturate(1.35);
+      -webkit-backdrop-filter: blur(18px) saturate(1.35);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: var(--shadow-pill), inset 0 0 0 1px rgba(23, 21, 18, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+      min-height: 44px;
+      padding: 2px 6px 2px 2px;
+      border-radius: 9999px;
+      transition: opacity 0.2s var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .brand:hover {
+      opacity: 0.82;
+    }
+
+    .brand-disc {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: var(--amber);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 -1px 0 rgba(23, 21, 18, 0.12);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .header-nav a {
+      text-decoration: none;
+      color: var(--ink-70);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      min-height: 44px;
+      padding: 0 15px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .header-nav a:hover {
+      color: var(--ink);
+      background-color: rgba(23, 21, 18, 0.05);
+    }
+
+    /* Nas exact dark pill button with lighter circular chevron segment */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 6px 7px 6px 18px;
+      border-radius: 9999px;
+      border: 0;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.22s var(--ease-out), background-color 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+    }
+
+    .btn-pill:hover {
+      background: #24211D;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(23, 21, 18, 0.20);
+    }
+
+    .btn-pill:active {
+      transform: translateY(0);
+    }
+
+    .btn-chevron {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s var(--ease-out), background-color 0.22s var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .btn-pill:hover .btn-chevron {
+      transform: translateX(2px);
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* =========================================
+       2. HERO COMPOSITION & STAGE
+       ========================================= */
+    main {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-section {
+      position: relative;
+      flex: 1 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 122px 24px 48px;
+      min-height: calc(100svh - 134px);
+      overflow: hidden;
+    }
+
+    .hero-stage {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      margin: 0 0 18px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--ink-60);
+    }
+
+    .hero-title {
+      margin: 0 0 20px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(54px, 5.2vw, 72px);
+      line-height: 1.03;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .hero-title-static {
+      display: block;
+    }
+
+    .hero-title-rotator {
+      display: block;
+      position: relative;
+      min-height: 1.05em;
+    }
+
+    .rotator-track {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .morph-char {
+      display: inline-block;
+      will-change: transform, opacity, color;
+      transition: color 0.42s var(--ease-out);
+    }
+
+    .morph-char--space {
+      width: 0.25em;
+    }
+
+    .morph-char--flash {
+      color: var(--amber);
+      text-shadow: 0 0 14px rgba(251, 201, 27, 0.28);
+    }
+
+    .hero-sub {
+      margin: 0 0 34px;
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--ink-65);
+      letter-spacing: -0.01em;
+      max-width: 680px;
+    }
+
+    /* Email Capture Pill */
+    .email-pill-wrap {
+      width: 100%;
+      max-width: 472px;
+      position: relative;
+    }
+
+    .email-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 6px 6px 6px 22px;
+      border-radius: 9999px;
+      background: var(--surface);
+      border: 1px solid rgba(23, 21, 18, 0.08);
+      box-shadow: var(--shadow-pill);
+      transition: box-shadow 0.22s var(--ease-out), border-color 0.22s var(--ease-out);
+    }
+
+    .email-pill:focus-within {
+      border-color: rgba(23, 21, 18, 0.28);
+      box-shadow: 0 14px 36px rgba(23, 21, 18, 0.11), 0 0 0 3px rgba(251, 201, 27, 0.28);
+    }
+
+    .email-pill.is-invalid {
+      border-color: #B42318;
+      box-shadow: 0 10px 28px rgba(180, 35, 24, 0.12), 0 0 0 3px rgba(180, 35, 24, 0.16);
+    }
+
+    .email-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 44px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .email-input::placeholder {
+      color: var(--ink-45);
+    }
+
+    .email-submit {
+      min-height: 46px;
+      padding: 6px 7px 6px 22px;
+      font-size: 15px;
+      gap: 12px;
+    }
+
+    .email-submit .btn-chevron {
+      width: 32px;
+      height: 32px;
+    }
+
+    .email-submit.is-sent {
+      padding: 6px 20px;
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .email-feedback {
+      margin: 10px 0 0;
+      min-height: 18px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #B42318;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.2s var(--ease-out);
+    }
+
+    .email-feedback.is-visible {
+      opacity: 1;
+    }
+
+    /* =========================================
+       3. THREE-LAYER DEPTH-OF-FIELD DISC SYSTEM
+       ========================================= */
+    .hero-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .hero-layer--far {
+      z-index: 1;
+    }
+
+    .hero-layer--near {
+      z-index: 2;
+    }
+
+    .hero-layer--focal {
+      z-index: 6;
+    }
+
+    .disc-anchor {
+      position: absolute;
+    }
+
+    .disc-drift {
+      will-change: transform;
+    }
+
+    /* --- FAR LAYER (9 small pastel discs, blur 6–10px, slowest drift) --- */
+    .far-disc {
+      border-radius: 50%;
+    }
+
+    .far-disc--1 { width: 68px; height: 68px; background: #FBE49D; filter: blur(7px); }
+    .far-disc--2 { width: 46px; height: 46px; background: #F6CFD0; filter: blur(6.5px); }
+    .far-disc--3 { width: 80px; height: 80px; background: #CBE1CE; filter: blur(9px); }
+    .far-disc--4 { width: 52px; height: 52px; background: #C8E1F4; filter: blur(7.5px); }
+    .far-disc--5 { width: 62px; height: 62px; background: #DED2F0; filter: blur(8.5px); }
+    .far-disc--6 { width: 40px; height: 40px; background: #EAE1CE; filter: blur(6px); }
+    .far-disc--7 { width: 74px; height: 74px; background: #F6CFD0; filter: blur(9.5px); }
+    .far-disc--8 { width: 56px; height: 56px; background: #C8E1F4; filter: blur(8px); }
+    .far-disc--9 { width: 84px; height: 84px; background: #FBE49D; filter: blur(10px); }
+
+    .far-pos--1 { top: 13%; left: 17%; }
+    .far-pos--2 { top: 10%; left: 37%; }
+    .far-pos--3 { top: 9%; right: 27%; }
+    .far-pos--4 { top: 20%; right: 16%; }
+    .far-pos--5 { top: 46%; left: 19%; }
+    .far-pos--6 { top: 36%; right: 15%; }
+    .far-pos--7 { bottom: 20%; left: 21%; }
+    .far-pos--8 { bottom: 16%; right: 26%; }
+    .far-pos--9 { bottom: 27%; left: 25%; }
+
+    /* --- NEAR LAYER (3 huge edge-cropped pastel discs, blur 14–20px, medium drift) --- */
+    .near-disc {
+      border-radius: 50%;
+    }
+
+    .near-pos--tl {
+      top: -150px;
+      left: -150px;
+    }
+
+    .near-disc--tl {
+      width: 360px;
+      height: 360px;
+      background: #FBE4A0;
+      filter: blur(16px);
+      opacity: 0.85;
+    }
+
+    .near-pos--mr {
+      top: 50%;
+      right: -215px;
+      transform: translateY(-50%);
+    }
+
+    .near-disc--mr {
+      width: 400px;
+      height: 400px;
+      background: #F6CECA;
+      filter: blur(18px);
+      opacity: 0.82;
+    }
+
+    .near-pos--bl {
+      bottom: -145px;
+      left: -135px;
+    }
+
+    .near-disc--bl {
+      width: 320px;
+      height: 320px;
+      background: #C9E1CF;
+      filter: blur(15px);
+      opacity: 0.84;
+    }
+
+    /* --- FOCAL PLANE (5 real mascots in circular masks, fastest drift) --- */
+    .focal-mascot {
+      position: relative;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FAF9F7;
+      filter: drop-shadow(0 18px 24px rgba(28, 21, 18, 0.18));
+      user-select: none;
+    }
+
+    .focal-mascot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    /* 1. boss-wine — lead mascot, left flank at headline mid-height */
+    .floater--boss {
+      top: 12%;
+      left: 3.5%;
+    }
+
+    .mascot--boss {
+      width: 215px;
+      height: 215px;
+    }
+
+    .mascot--boss img {
+      width: 96%;
+      height: 96%;
+    }
+
+    /* 2. bag — top-right area */
+    .floater--bag {
+      top: 4%;
+      right: 4.5%;
+    }
+
+    .mascot--bag {
+      width: 150px;
+      height: 150px;
+    }
+
+    .mascot--bag img {
+      width: 96%;
+      height: 96%;
+    }
+
+    /* 3. chart — right-mid */
+    .floater--chart {
+      top: 38%;
+      right: 2%;
+    }
+
+    .mascot--chart {
+      width: 170px;
+      height: 170px;
+    }
+
+    /* 4. phone — bottom-left */
+    .floater--phone {
+      bottom: 8%;
+      left: 6%;
+    }
+
+    .mascot--phone {
+      width: 160px;
+      height: 160px;
+    }
+
+    /* 5. parcel — bottom-right */
+    .floater--parcel {
+      bottom: 0%;
+      right: 14%;
+    }
+
+    .mascot--parcel {
+      width: 185px;
+      height: 185px;
+    }
+
+    /* =========================================
+       4. BOTTOM STRIP (TOPICS AS QUIET WORDMARKS)
+       ========================================= */
+    .topics-strip {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 24px 36px;
+      text-align: center;
+      position: relative;
+      z-index: 4;
+    }
+
+    .topics-label {
+      margin: 0 0 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-45);
+    }
+
+    .topics-row {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 34px;
+    }
+
+    .topics-row li {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink-55);
+      white-space: nowrap;
+    }
+
+    /* =========================================
+       5. RESPONSIVE — TABLET & 390×844 MOBILE
+       ========================================= */
+    @media (max-width: 1120px) {
+      .hero-stage {
+        min-height: 580px;
+      }
+
+      .floater--boss { top: 4%; left: 0.5%; }
+      .floater--bag { top: 2%; right: 1%; }
+      .floater--chart { top: 50%; right: 0.5%; }
+      .floater--phone { bottom: 3%; left: 1%; }
+      .floater--parcel { bottom: 2%; right: 4%; }
+
+      .mascot--boss { width: 168px; height: 168px; }
+      .mascot--bag { width: 124px; height: 124px; }
+      .mascot--chart { width: 140px; height: 140px; }
+      .mascot--phone { width: 132px; height: 132px; }
+      .mascot--parcel { width: 150px; height: 150px; }
+    }
+
+    @media (max-width: 767px) {
+      .site-header {
+        top: 12px;
+        padding: 0 14px;
+      }
+
+      .header-pill {
+        padding: 6px 6px 6px 8px;
+      }
+
+      .brand-name,
+      .header-nav {
+        display: none;
+      }
+
+      .hero-section {
+        padding: 92px 16px 24px;
+        min-height: auto;
+        align-items: flex-start;
+      }
+
+      /* Dedicated mobile stage: gap above eyebrow for order & parcel, gap below email pill for ROAS */
+      .hero-stage {
+        min-height: 0;
+        flex-direction: column;
+        padding-top: 128px;
+        padding-bottom: 122px;
+      }
+
+      .hero-content {
+        z-index: 5;
+      }
+
+      /* Far layer: keep 5 discs on mobile, blur unchanged */
+      .far-disc--hide-sm {
+        display: none;
+      }
+
+      .far-pos--1 { top: 14%; left: 24%; }
+      .far-pos--3 { top: 16%; right: 22%; }
+      .far-pos--5 { top: 34%; left: 4%; }
+      .far-pos--6 { top: 36%; right: 5%; }
+      .far-pos--8 { bottom: 10%; right: 16%; }
+
+      /* Near layer: keep 2 corner discs (top-left, bottom-right), blur unchanged */
+      .near-pos--bl {
+        display: none;
+      }
+
+      .near-pos--tl {
+        top: -215px;
+        left: -200px;
+      }
+
+      .near-pos--mr {
+        top: auto;
+        bottom: -220px;
+        right: -210px;
+        transform: none;
+      }
+
+      /* Focal plane: keep 3 mascots (boss-wine 96px top-left, parcel 92px top-right, chart 96px below pill) */
+      .floater--bag,
+      .floater--phone {
+        display: none;
+      }
+
+      .floater--boss {
+        top: 0;
+        left: 10px;
+        right: auto;
+        bottom: auto;
+      }
+
+      .mascot--boss {
+        width: 96px;
+        height: 96px;
+      }
+
+      .floater--parcel {
+        top: 4px;
+        right: 10px;
+        left: auto;
+        bottom: auto;
+      }
+
+      .mascot--parcel {
+        width: 92px;
+        height: 92px;
+      }
+
+      .floater--chart {
+        top: auto;
+        bottom: 4px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+      }
+
+      .mascot--chart {
+        width: 96px;
+        height: 96px;
+      }
+
+      .hero-eyebrow {
+        margin-bottom: 12px;
+        font-size: 11px;
+        letter-spacing: 0.11em;
+      }
+
+      .hero-title {
+        font-size: 40px;
+        line-height: 1.05;
+        margin-bottom: 14px;
+      }
+
+      .hero-title-rotator {
+        min-height: 2.12em;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+      }
+
+      .rotator-track {
+        white-space: normal;
+      }
+
+      .hero-sub {
+        font-size: 15px;
+        line-height: 1.5;
+        margin-bottom: 24px;
+        max-width: 340px;
+      }
+
+      .email-pill-wrap {
+        max-width: 100%;
+      }
+
+      .email-pill {
+        padding: 5px 5px 5px 16px;
+      }
+
+      .email-input {
+        font-size: 14px;
+      }
+
+      .email-submit {
+        min-height: 44px;
+        padding: 5px 6px 5px 16px;
+        font-size: 14px;
+        gap: 8px;
+      }
+
+      .email-submit .btn-chevron {
+        width: 28px;
+        height: 28px;
+      }
+
+      .email-feedback {
+        margin-top: 8px;
+      }
+
+      .topics-strip {
+        padding: 8px 16px 28px;
+      }
+
+      .topics-label {
+        margin-bottom: 14px;
+        font-size: 10.5px;
+      }
+
+      .topics-row {
+        display: grid;
+        grid-template-columns: repeat(2, max-content);
+        justify-content: center;
+        gap: 10px 28px;
+      }
+
+      .topics-row li {
+        font-size: 13.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-pill">
+      <a href="#" class="brand" aria-label="Vanshika Goyal — Home">
+        <span class="brand-disc" aria-hidden="true">VG</span>
+        <span class="brand-name">Vanshika Goyal</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#mentorship">Mentorship</a>
+        <a href="#agency">Agency</a>
+        <a href="#learn">Learn</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <!-- Opens the application dialog in the full build -->
+      <a href="#" class="btn-pill" id="header-cta">
+        <span>Work with me</span>
+        <span class="btn-chevron" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="96 48 176 128 96 208"></polyline>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <!-- Layer 1: FAR (behind content, 9 small pastel discs desktop / 5 mobile, blur 6–10px) -->
+      <div class="hero-layer hero-layer--far" aria-hidden="true">
+        <div class="disc-anchor far-pos--1"><div class="far-disc far-disc--1 disc-drift" data-dx="10" data-dy="-8" data-dur="11.4" data-delay="0.2"></div></div>
+        <div class="disc-anchor far-pos--2 far-disc--hide-sm"><div class="far-disc far-disc--2 disc-drift" data-dx="-9" data-dy="11" data-dur="12.8" data-delay="1.4"></div></div>
+        <div class="disc-anchor far-pos--3"><div class="far-disc far-disc--3 disc-drift" data-dx="12" data-dy="9" data-dur="10.2" data-delay="0.6"></div></div>
+        <div class="disc-anchor far-pos--4 far-disc--hide-sm"><div class="far-disc far-disc--4 disc-drift" data-dx="-11" data-dy="-7" data-dur="13.4" data-delay="2.1"></div></div>
+        <div class="disc-anchor far-pos--5"><div class="far-disc far-disc--5 disc-drift" data-dx="8" data-dy="-12" data-dur="11.0" data-delay="0.9"></div></div>
+        <div class="disc-anchor far-pos--6"><div class="far-disc far-disc--6 disc-drift" data-dx="-10" data-dy="8" data-dur="9.6" data-delay="1.8"></div></div>
+        <div class="disc-anchor far-pos--7 far-disc--hide-sm"><div class="far-disc far-disc--7 disc-drift" data-dx="13" data-dy="-10" data-dur="13.8" data-delay="0.4"></div></div>
+        <div class="disc-anchor far-pos--8"><div class="far-disc far-disc--8 disc-drift" data-dx="-8" data-dy="-10" data-dur="10.6" data-delay="2.5"></div></div>
+        <div class="disc-anchor far-pos--9 far-disc--hide-sm"><div class="far-disc far-disc--9 disc-drift" data-dx="9" data-dy="11" data-dur="12.2" data-delay="1.1"></div></div>
+      </div>
+
+      <!-- Layer 2: NEAR (between far & content, 3 huge edge-cropped discs desktop / 2 corner mobile, blur 14–20px) -->
+      <div class="hero-layer hero-layer--near" aria-hidden="true">
+        <div class="disc-anchor near-pos--tl"><div class="near-disc near-disc--tl disc-drift" data-dx="16" data-dy="18" data-dur="9.6" data-delay="0.3"></div></div>
+        <div class="disc-anchor near-pos--mr"><div class="near-disc near-disc--mr disc-drift" data-dx="-18" data-dy="-16" data-dur="11.2" data-delay="1.2"></div></div>
+        <div class="disc-anchor near-pos--bl"><div class="near-disc near-disc--bl disc-drift" data-dx="14" data-dy="-16" data-dur="10.4" data-delay="0.7"></div></div>
+      </div>
+
+      <div class="hero-stage" id="hero-stage">
+        <!-- Layer 3: FOCAL plane (5 real mascots in circular masks, flanking content) -->
+        <div class="hero-layer hero-layer--focal" aria-hidden="true">
+          <!-- 1. boss-wine — lead mascot (215px desktop, 96px mobile) -->
+          <div class="disc-anchor floater--boss">
+            <div class="focal-mascot mascot--boss disc-drift" data-dx="18" data-dy="26" data-rot="-3" data-dur="6.8" data-delay="0">
+              <img src="./mascots/web/boss-wine.webp" alt="" width="720" height="720" decoding="async">
+            </div>
+          </div>
+
+          <!-- 2. bag — top-right (150px desktop, hidden on mobile) -->
+          <div class="disc-anchor floater--bag">
+            <div class="focal-mascot mascot--bag disc-drift" data-dx="-20" data-dy="24" data-rot="2.8" data-dur="7.6" data-delay="0.8">
+              <img src="./mascots/web/bag.webp" alt="" width="720" height="720" decoding="async">
+            </div>
+          </div>
+
+          <!-- 3. chart — right-mid (170px desktop, 96px mobile) -->
+          <div class="disc-anchor floater--chart">
+            <div class="focal-mascot mascot--chart disc-drift" data-dx="-18" data-dy="-28" data-rot="2.6" data-dur="7.2" data-delay="0.4">
+              <img src="./mascots/web/chart.webp" alt="" width="720" height="720" decoding="async">
+            </div>
+          </div>
+
+          <!-- 4. phone — bottom-left (160px desktop, hidden on mobile) -->
+          <div class="disc-anchor floater--phone">
+            <div class="focal-mascot mascot--phone disc-drift" data-dx="22" data-dy="-22" data-rot="-2.5" data-dur="8.4" data-delay="1.3">
+              <img src="./mascots/web/phone.webp" alt="" width="720" height="720" decoding="async">
+            </div>
+          </div>
+
+          <!-- 5. parcel — bottom-right (185px desktop, 92px mobile) -->
+          <div class="disc-anchor floater--parcel">
+            <div class="focal-mascot mascot--parcel disc-drift" data-dx="16" data-dy="28" data-rot="3.4" data-dur="6.4" data-delay="1.0">
+              <img src="./mascots/web/parcel.webp" alt="" width="720" height="720" decoding="async">
+            </div>
+          </div>
+        </div>
+
+        <!-- Centered Hero Core -->
+        <div class="hero-content">
+          <p class="hero-eyebrow">ECOMMERCE MENTOR · META ADS AGENCY</p>
+
+          <h1 class="hero-title" id="hero-heading">
+            <span class="hero-title-static">I help sellers</span>
+            <span class="hero-title-rotator" aria-live="polite" aria-atomic="true">
+              <span class="rotator-track" id="rotator-track">sell more.</span>
+            </span>
+          </h1>
+
+          <p class="hero-sub">Mentorship for sellers who want the system. An agency for brands that want it done.</p>
+
+          <!-- Full build routes this email submission into the application flow -->
+          <form class="email-pill-wrap" id="hero-email-form" novalidate>
+            <div class="email-pill" id="email-pill">
+              <label for="hero-email-input" class="sr-only">Email address</label>
+              <input
+                type="email"
+                id="hero-email-input"
+                class="email-input"
+                name="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+              >
+              <button type="submit" class="btn-pill email-submit" id="email-submit-btn">
+                <span class="btn-label">Start</span>
+                <span class="btn-chevron" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="96 48 176 128 96 208"></polyline>
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <p class="email-feedback" id="email-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="topics-strip" aria-label="Core topics">
+      <p class="topics-label">TEACHING SELLERS EVERY DAY ON INSTAGRAM</p>
+      <ul class="topics-row">
+        <li>Product Research</li>
+        <li>Meta Ads</li>
+        <li>IndiaMART Vendors</li>
+        <li>Shiprocket &amp; RTO</li>
+        <li>Break-even Maths</li>
+        <li>Starting Budgets</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="./vendor/gsap.min.js" defer></script>
+  <script src="./vendor/lenis.min.js" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Lenis smooth scroll (paused/skipped when reduced motion is requested)
+      if (!prefersReduced && typeof window.Lenis === 'function') {
+        var lenis = new window.Lenis({
+          duration: 1.1,
+          smoothWheel: true
+        });
+        if (window.gsap && window.gsap.ticker) {
+          window.gsap.ticker.add(function (time) {
+            lenis.raf(time * 1000);
+          });
+          window.gsap.ticker.lagSmoothing(0);
+        } else {
+          var raf = function (time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+          };
+          requestAnimationFrame(raf);
+        }
+      }
+
+      // 2. GSAP slow depth-of-field drift loops (no mouse parallax; static under reduced motion)
+      if (!prefersReduced && window.gsap) {
+        var driftEls = document.querySelectorAll('.disc-drift');
+        driftEls.forEach(function (el) {
+          var dx = parseFloat(el.getAttribute('data-dx')) || 0;
+          var dy = parseFloat(el.getAttribute('data-dy')) || 12;
+          var rot = parseFloat(el.getAttribute('data-rot')) || 0;
+          var dur = parseFloat(el.getAttribute('data-dur')) || 8;
+          var delay = parseFloat(el.getAttribute('data-delay')) || 0;
+
+          window.gsap.fromTo(
+            el,
+            { x: -dx / 2, y: -dy / 2, rotation: -rot / 2 },
+            {
+              x: dx / 2,
+              y: dy / 2,
+              rotation: rot / 2,
+              duration: dur,
+              delay: delay,
+              ease: 'sine.inOut',
+              yoyo: true,
+              repeat: -1
+            }
+          );
+        });
+      }
+
+      // 3. Rotating H1 tail — Nas letter-morph mechanic (~5s cycle, incoming letters flash amber)
+      var track = document.getElementById('rotator-track');
+      var tails = ['sell more.', 'fix their ads.', 'build brands that last.'];
+      var currentIdx = 0;
+
+      function renderStaticTail(text) {
+        if (!track) return;
+        track.textContent = text;
+      }
+
+      function morphTo(nextText) {
+        if (!track || !window.gsap) {
+          renderStaticTail(nextText);
+          return;
+        }
+
+        // Preserve words together so wrapping stays natural on 390px mobile
+        var oldSpans = track.querySelectorAll('.morph-char');
+        if (oldSpans.length) {
+          window.gsap.to(oldSpans, {
+            opacity: 0,
+            y: -8,
+            duration: 0.22,
+            stagger: 0.012,
+            ease: 'power2.in',
+            onComplete: function () {
+              buildIncoming(nextText);
+            }
+          });
+        } else {
+          window.gsap.to(track, {
+            opacity: 0,
+            y: -8,
+            duration: 0.22,
+            ease: 'power2.in',
+            onComplete: function () {
+              window.gsap.set(track, { opacity: 1, y: 0 });
+              buildIncoming(nextText);
+            }
+          });
+        }
+      }
+
+      function buildIncoming(nextText) {
+        track.innerHTML = '';
+        var words = nextText.split(' ');
+        var chars = [];
+
+        words.forEach(function (word, wIdx) {
+          var wordWrap = document.createElement('span');
+          wordWrap.style.display = 'inline-block';
+          wordWrap.style.whiteSpace = 'nowrap';
+
+          for (var i = 0; i < word.length; i++) {
+            var ch = document.createElement('span');
+            ch.className = 'morph-char morph-char--flash';
+            ch.textContent = word[i];
+            wordWrap.appendChild(ch);
+            chars.push(ch);
+          }
+
+          track.appendChild(wordWrap);
+
+          if (wIdx < words.length - 1) {
+            var sp = document.createElement('span');
+            sp.className = 'morph-char morph-char--space';
+            sp.innerHTML = '&nbsp;';
+            track.appendChild(sp);
+          }
+        });
+
+        window.gsap.fromTo(
+          chars,
+          { opacity: 0, y: 11, scale: 0.94 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.38,
+            stagger: 0.022,
+            ease: 'power3.out',
+            onStart: function () {
+              chars.forEach(function (el, idx) {
+                setTimeout(function () {
+                  el.classList.remove('morph-char--flash');
+                }, 260 + idx * 28);
+              });
+            }
+          }
+        );
+      }
+
+      if (!prefersReduced && track) {
+        setInterval(function () {
+          currentIdx = (currentIdx + 1) % tails.length;
+          morphTo(tails[currentIdx]);
+        }, 5000);
+      }
+
+      // 4. Email capture pill (front-end only; full build routes into application flow)
+      var form = document.getElementById('hero-email-form');
+      var pill = document.getElementById('email-pill');
+      var input = document.getElementById('hero-email-input');
+      var submitBtn = document.getElementById('email-submit-btn');
+      var feedback = document.getElementById('email-feedback');
+      var resetTimer = null;
+
+      if (form && pill && input && submitBtn && feedback) {
+        var btnLabel = submitBtn.querySelector('.btn-label');
+        var btnChevron = submitBtn.querySelector('.btn-chevron');
+
+        input.addEventListener('input', function () {
+          pill.classList.remove('is-invalid');
+          feedback.textContent = '';
+          feedback.classList.remove('is-visible');
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var val = input.value.trim();
+          var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+
+          if (!emailOk) {
+            pill.classList.add('is-invalid');
+            feedback.textContent = 'Please enter a valid email address.';
+            feedback.classList.add('is-visible');
+            input.focus();
+            return;
+          }
+
+          pill.classList.remove('is-invalid');
+          feedback.textContent = '';
+          feedback.classList.remove('is-visible');
+
+          if (resetTimer) clearTimeout(resetTimer);
+
+          submitBtn.classList.add('is-sent');
+          submitBtn.disabled = true;
+          if (btnLabel) btnLabel.textContent = 'Check your inbox ✓';
+          if (btnChevron) btnChevron.style.display = 'none';
+          input.value = '';
+
+          resetTimer = setTimeout(function () {
+            submitBtn.classList.remove('is-sent');
+            submitBtn.disabled = false;
+            if (btnLabel) btnLabel.textContent = 'Start';
+            if (btnChevron) btnChevron.style.display = 'inline-flex';
+          }, 2500);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
