@@ -1234,6 +1234,105 @@
         scroll-behavior: auto !important;
       }
     }
+    /* === Quote panel: smoked glass + depth + pointer parallax (2026-12-01) ===
+       The solid ink panel becomes dark smoked glass: translucent gradient body,
+       backdrop blur, a specular streak along the top, thickness shading at the
+       base, and two blurred colour glows inside that the glass bends. On hover
+       (fine pointers only) the panel tilts in 3D while the mascot, quote and
+       glows drift at different rates — parallax depth — and a soft spotlight
+       follows the cursor across the glass. */
+    .process-panel {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background: linear-gradient(155deg, rgba(48, 40, 35, 0.78), rgba(21, 18, 16, 0.88) 55%, rgba(14, 12, 11, 0.93));
+      -webkit-backdrop-filter: blur(16px) saturate(1.35);
+      backdrop-filter: blur(16px) saturate(1.35);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -22px 34px rgba(0, 0, 0, 0.38),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+        0 34px 64px rgba(23, 21, 18, 0.28);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .panel-glow {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    .panel-glow--amber {
+      width: 430px; height: 430px;
+      right: -120px; top: -190px;
+      background: radial-gradient(circle, rgba(251, 201, 27, 0.40), rgba(251, 201, 27, 0) 65%);
+    }
+
+    .panel-glow--wine {
+      width: 470px; height: 470px;
+      left: -150px; bottom: -230px;
+      background: radial-gradient(circle, rgba(212, 96, 110, 0.36), rgba(212, 96, 110, 0) 65%);
+    }
+
+    .process-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 3;
+      background:
+        radial-gradient(560px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 46%),
+        linear-gradient(115deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0) 42%);
+    }
+
+    .process-panel-mascot,
+    .process-quote {
+      position: relative;
+      z-index: 2;
+      will-change: transform;
+    }
+
+    .process-panel-mascot img {
+      filter: drop-shadow(0 20px 24px rgba(0, 0, 0, 0.48));
+    }
+
+    .process-quote blockquote {
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Dark pill buttons: a little glassy (user, 2026-12-01) — translucent
+       smoked body, backdrop blur, specular top edge, soft base shading.
+       Covers the header "Work with me" and the email "Start" buttons;
+       the amber CTA stays solid on purpose. */
+    .btn-pill:not(.btn-pill--amber) {
+      background: linear-gradient(180deg, rgba(54, 49, 44, 0.88), rgba(23, 21, 18, 0.92));
+      -webkit-backdrop-filter: blur(8px) saturate(1.25);
+      backdrop-filter: blur(8px) saturate(1.25);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.30),
+        inset 0 -8px 14px rgba(0, 0, 0, 0.28),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+        0 8px 20px rgba(23, 21, 18, 0.18);
+    }
+
+    .btn-pill:not(.btn-pill--amber):hover {
+      background: linear-gradient(180deg, rgba(70, 63, 56, 0.90), rgba(31, 28, 25, 0.94));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -8px 14px rgba(0, 0, 0, 0.26),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.10),
+        0 10px 24px rgba(23, 21, 18, 0.20);
+    }
+
+    .btn-pill:not(.btn-pill--amber) .btn-chevron {
+      background: rgba(255, 255, 255, 0.20);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
   </style>
 </head>
 <body>
@@ -1428,6 +1527,8 @@
         </ol>
 
         <div class="process-panel process-reveal">
+          <div class="panel-glow panel-glow--amber" aria-hidden="true"></div>
+          <div class="panel-glow panel-glow--wine" aria-hidden="true"></div>
           <div class="process-panel-mascot">
             <img src="./mascots/web/boss-wine.webp" alt="Vanshika Goyal mascot" width="760" height="674" loading="lazy" decoding="async">
           </div>
@@ -1766,5 +1867,55 @@
       }
     });
   </script>
+<script>
+  // 3. Quote panel — pointer parallax tilt + layered depth + cursor spotlight.
+  //    Hover-capable fine pointers only, never under reduced motion, and only
+  //    after the panel's scroll reveal has completed.
+  (function () {
+    var panel = document.querySelector('.process-panel');
+    if (!panel) return;
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!fine.matches || reduced.matches) return;
+
+    var mascot = panel.querySelector('.process-panel-mascot');
+    var quote = panel.querySelector('.process-quote');
+    var glows = panel.querySelectorAll('.panel-glow');
+    var tx = 0, ty = 0;   // pointer targets, -1..1
+    var cx = 0, cy = 0;   // lerped current values
+    var rafId = null, primed = false;
+
+    function frame() {
+      cx += (tx - cx) * 0.085;
+      cy += (ty - cy) * 0.085;
+      panel.style.transform = 'perspective(1100px) rotateX(' + (-cy * 4.5).toFixed(3) + 'deg) rotateY(' + (cx * 6).toFixed(3) + 'deg)';
+      if (mascot) mascot.style.transform = 'translate3d(' + (cx * 10).toFixed(2) + 'px,' + (cy * 8).toFixed(2) + 'px,34px)';
+      if (quote) quote.style.transform = 'translate3d(' + (cx * 5).toFixed(2) + 'px,' + (cy * 4).toFixed(2) + 'px,18px)';
+      for (var i = 0; i < glows.length; i++) {
+        glows[i].style.transform = 'translate3d(' + (cx * -18).toFixed(2) + 'px,' + (cy * -14).toFixed(2) + 'px,0)';
+      }
+      if (tx !== 0 || ty !== 0 || Math.abs(cx) > 0.0005 || Math.abs(cy) > 0.0005) {
+        rafId = requestAnimationFrame(frame);
+      } else {
+        rafId = null;
+      }
+    }
+    function kick() { if (rafId === null) rafId = requestAnimationFrame(frame); }
+
+    panel.addEventListener('pointermove', function (e) {
+      if (document.documentElement.classList.contains('js-reveal') && !panel.classList.contains('is-revealed')) return;
+      if (!primed) { primed = true; panel.style.transition = 'box-shadow 0.5s ease'; }
+      var r = panel.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width;
+      var py = (e.clientY - r.top) / r.height;
+      tx = px * 2 - 1;
+      ty = py * 2 - 1;
+      panel.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+      panel.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+      kick();
+    });
+    panel.addEventListener('pointerleave', function () { tx = 0; ty = 0; kick(); });
+  })();
+</script>
 </body>
 </html>
