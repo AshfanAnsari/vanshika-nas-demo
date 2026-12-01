@@ -551,17 +551,19 @@
     .near-pos--mr img { width: 470px; filter: blur(21px); opacity: 0.88; }
     .near-pos--bl img { width: 400px; filter: blur(18px); opacity: 0.88; }
 
-    /* --- FRONT LAYER (one giant mascot silhouette hugging the left edge,
-       closest to the camera — Nas's giant pink pom) --- */
+    /* --- FRONT LAYER (one giant mascot hugging the left edge, closest to the
+       camera — Nas's giant pink pom). User (2026-12-01): smaller + a colour,
+       not black — the wine boss at heavy blur reads as a glassy rose mass
+       like the other depth layers; black just became a void. --- */
     .hero-layer--front { z-index: 8; }
-    .front-pos--left { top: -4%; left: -235px; }
-    .front-pos--left img { width: 480px; filter: blur(24px); opacity: 0.95; }
+    .front-pos--left { top: -6%; left: -185px; }
+    .front-pos--left img { width: 340px; height: auto; filter: blur(22px) saturate(1.15); opacity: 0.92; }
 
     @media (max-width: 767px) {
-      /* Front giant removed on phones (user, 2026-12-01): at phone width the
-         black pom's blur loses the silhouette and reads as a black void over
-         the header. Desktop keeps it — there it has room to read as depth. */
-      .hero-layer--front { display: none; }
+      /* Front giant on phones: same fix as desktop — smaller + wine, tucked
+         mostly off-edge so it reads as a glassy rose mass, not a void. */
+      .front-pos--left { top: -5%; left: -82px; }
+      .front-pos--left img { width: 165px; height: auto; filter: blur(13px) saturate(1.15); opacity: 0.92; }
       .near-pos--tl img { width: 250px; }
       .near-pos--mr img { width: 280px; }
       .near-pos--bl img { width: 240px; }
@@ -1466,12 +1468,12 @@
         </div>
       </div>
 
-      <!-- Layer 4: FRONT (giant blurred mascot silhouette at the left edge,
-           closest to the camera — Nas's giant edge pom) -->
+      <!-- Layer 4: FRONT (giant blurred mascot at the left edge, closest to
+           the camera — Nas's giant edge pom; wine, not black, per user) -->
       <div class="hero-layer hero-layer--front" aria-hidden="true">
         <div class="disc-anchor front-pos--left">
           <div class="front-mascot disc-drift" data-dx="10" data-dy="12" data-dur="12.5" data-delay="0.5">
-            <img src="./mascots/web/boss-black.webp" alt="" width="760" height="569" decoding="async">
+            <img src="./mascots/web/boss-wine.webp" alt="" width="760" height="674" decoding="async">
           </div>
         </div>
       </div>
