@@ -558,8 +558,10 @@
     .front-pos--left img { width: 480px; filter: blur(24px); opacity: 0.95; }
 
     @media (max-width: 767px) {
-      .front-pos--left { top: 1%; left: -130px; }
-      .front-pos--left img { width: 225px; filter: blur(14px); }
+      /* Front giant removed on phones (user, 2026-12-01): at phone width the
+         black pom's blur loses the silhouette and reads as a black void over
+         the header. Desktop keeps it — there it has room to read as depth. */
+      .hero-layer--front { display: none; }
       .near-pos--tl img { width: 250px; }
       .near-pos--mr img { width: 280px; }
       .near-pos--bl img { width: 240px; }
